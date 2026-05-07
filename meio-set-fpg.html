@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meio Set FPG — 7 Tacos de Iniciação</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;800;900&family=Lora:ital,wght@0,400;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #f7f4ee;
+  --paper:    #ffffff;
+  --ink:      #1a1814;
+  --muted:    #7a746a;
+  --rule:     #ddd8ce;
+  --gold:     #b8892a;
+  --gold-lt:  #f0e0b8;
+  --green:    #2c5f2e;
+  --green-lt: #e8f0e8;
+
+  /* taco cores */
+  --c1: #c0392b; /* driver */
+  --c2: #7d3c98; /* híbrido */
+  --c3: #1a6ca8; /* ferro 6/7 */
+  --c4: #1d7a6e; /* ferro 8/9 */
+  --c5: #c87722; /* PW */
+  --c6: #d44000; /* SW */
+  --c7: #2e7d32; /* putter */
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  font-family: 'Lora', Georgia, serif;
+  color: var(--ink);
+}
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 52px 32px 48px;
+}
+
+/* ── MASTHEAD ── */
+.masthead {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 24px;
+  padding-bottom: 28px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 32px;
+}
+
+.masthead-seal {
+  width: 72px;
+  height: 72px;
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.masthead-seal .seal-top {
+  font-family: 'Space Mono', monospace;
+  font-size: 7px;
+  letter-spacing: 1px;
+  text-align: center;
+  color: var(--green);
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.masthead-seal .seal-icon { font-size: 22px; margin: 3px 0; }
+
+.masthead-seal .seal-bot {
+  font-family: 'Space Mono', monospace;
+  font-size: 6px;
+  color: var(--green);
+  letter-spacing: 0.5px;
+  text-align: center;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.masthead-center {}
+
+.masthead-center .kicker {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.masthead-center h1 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.masthead-center h1 .accent { color: var(--green); }
+
+.masthead-center .sub {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--muted);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.masthead-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.big-7 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 88px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--green);
+  opacity: 0.15;
+}
+
+.masthead-right .tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: -12px;
+}
+
+/* ── SOURCE BAR ── */
+.source-bar {
+  background: var(--green);
+  color: white;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.source-bar .sb-pill {
+  background: white;
+  color: var(--green);
+  padding: 3px 10px;
+  font-weight: 700;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+.source-bar .sb-text { opacity: 0.85; }
+
+/* ── INTRO STRIP ── */
+.intro-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-bottom: 32px;
+}
+
+.intro-cell {
+  background: white;
+  padding: 18px 20px;
+}
+
+.ic-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.ic-value {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--green);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.ic-desc {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* ── MAIN CLUB GRID ── */
+.clubs-section-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.clubs-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.clubs-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 32px;
+  align-items: end;
+}
+
+.club-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* visual club */
+.club-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.club-head {
+  border-radius: 6px 6px 3px 3px;
+  margin-bottom: 2px;
+  transition: transform 0.2s;
+}
+
+.club-col:hover .club-head { transform: scale(1.06); }
+
+.club-shaft {
+  width: 5px;
+  background: linear-gradient(to bottom, #bbb, #888);
+  border-radius: 3px;
+  margin: 0 auto;
+}
+
+.club-grip {
+  width: 9px;
+  background: #333;
+  border-radius: 4px 4px 2px 2px;
+  margin: 0 auto;
+}
+
+/* card */
+.club-card2 {
+  width: 100%;
+  background: white;
+  border: 1px solid var(--rule);
+  border-top: 3px solid;
+  padding: 12px 10px;
+}
+
+.cc2-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.cc2-name {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.cc2-loft {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.cc2-dist {
+  font-size: 11px;
+  font-style: italic;
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.cc2-shaft {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  text-align: center;
+  padding: 3px 0;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ── DISTANCE RULER ── */
+.ruler-section {
+  background: white;
+  border: 1px solid var(--rule);
+  padding: 28px;
+  margin-bottom: 32px;
+}
+
+.ruler-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ruler-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.ruler-chart {
+  position: relative;
+}
+
+.ruler-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 80px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ruler-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--ink);
+}
+
+.ruler-label .rl-num {
+  font-size: 8px;
+  color: var(--muted);
+  display: block;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.ruler-bar-bg {
+  height: 22px;
+  background: var(--bg);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.ruler-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  animation: grow 1.2s ease both;
+}
+
+@keyframes grow {
+  from { width: 0 !important; }
+}
+
+.ruler-bar-fill span {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  color: white;
+  white-space: nowrap;
+  opacity: 0.9;
+}
+
+.ruler-range {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* distance tick marks */
+.ruler-axis {
+  display: grid;
+  grid-template-columns: 90px 1fr 80px;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.ruler-ticks {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 4px;
+  border-top: 1px solid var(--rule);
+}
+
+.ruler-tick {
+  font-family: 'Space Mono', monospace;
+  font-size: 7px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+/* ── DETAILS TABLE ── */
+.details-section {
+  background: white;
+  border: 1px solid var(--rule);
+  padding: 28px;
+  margin-bottom: 32px;
+}
+
+.details-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.details-table thead th {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 8px 12px;
+  text-align: left;
+  border-bottom: 2px solid var(--ink);
+}
+
+.details-table tbody td {
+  padding: 12px 12px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.details-table tbody tr:last-child td { border-bottom: none; }
+.details-table tbody tr:hover td { background: var(--bg); }
+
+.dt-taco {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.dt-n {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  display: block;
+  margin-top: 2px;
+  letter-spacing: 1px;
+}
+
+.dt-loft {
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dt-shaft-pill {
+  display: inline-block;
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  padding: 3px 8px;
+  border-radius: 2px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.pill-grafite {
+  background: #e8eaf6;
+  color: #3949ab;
+}
+
+.pill-aco {
+  background: #fce4ec;
+  color: #c62828;
+}
+
+.dt-tip {
+  font-size: 12px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.dt-tip strong {
+  color: var(--ink);
+  font-style: normal;
+}
+
+/* colour swatch */
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* ── WHY NOT 6 ── */
+.insight-box {
+  border: 1px solid var(--gold);
+  background: #fffdf5;
+  padding: 20px 24px;
+  margin-bottom: 32px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.ib-icon {
+  font-size: 28px;
+  margin-top: 2px;
+}
+
+.ib-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.ib-text {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.ib-text strong { color: var(--green); }
+
+/* ── SIZING GUIDE ── */
+.sizing-section {
+  background: white;
+  border: 1px solid var(--rule);
+  padding: 28px;
+  margin-bottom: 32px;
+}
+
+.sizing-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-top: 16px;
+}
+
+.sz-cell {
+  background: white;
+  padding: 18px 20px;
+}
+
+.sz-size {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--green);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.sz-cond {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.sz-desc {
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* ── FOOTER ── */
+.footer {
+  border-top: 2px solid var(--ink);
+  padding-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: start;
+}
+
+.footer-sources {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.footer-sources strong { color: var(--ink); }
+
+.footer-right {
+  text-align: right;
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ── ANIMS ── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(12px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.page > * {
+  animation: fadeUp 0.4s ease both;
+}
+.page > *:nth-child(1){animation-delay:.04s}
+.page > *:nth-child(2){animation-delay:.08s}
+.page > *:nth-child(3){animation-delay:.12s}
+.page > *:nth-child(4){animation-delay:.16s}
+.page > *:nth-child(5){animation-delay:.20s}
+.page > *:nth-child(6){animation-delay:.24s}
+.page > *:nth-child(7){animation-delay:.28s}
+.page > *:nth-child(8){animation-delay:.32s}
+.page > *:nth-child(9){animation-delay:.36s}
+.page > *:nth-child(10){animation-delay:.40s}
+
+@media(max-width:760px){
+  .clubs-grid{ grid-template-columns: repeat(4,1fr); }
+  .masthead{ grid-template-columns: 1fr; }
+  .big-7{ display:none; }
+  .sizing-grid{ grid-template-columns: 1fr; }
+  .footer{ grid-template-columns: 1fr; }
+  .intro-strip{ grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-seal">
+    <div class="seal-top">Federação<br>Portuguesa<br>de Golfe</div>
+    <div class="seal-icon">⛳</div>
+    <div class="seal-bot">9 Semanas<br>e ½</div>
+  </div>
+  <div class="masthead-center">
+    <div class="kicker">Programa Nacional de Iniciação · Kit Recomendado</div>
+    <h1>Meio Set <span class="accent">FPG</span></h1>
+    <div class="sub">Os 7 tacos para aprender e progredir — composição, lofts e características<br>baseados no kit INESIS 100 parceiro oficial do programa "9 Semanas e ½"</div>
+  </div>
+  <div class="masthead-right">
+    <div class="big-7">7</div>
+    <div class="tag">Tacos · Meio Set</div>
+  </div>
+</div>
+
+<!-- SOURCE BAR -->
+<div class="source-bar">
+  <span class="sb-pill">⚠ Fonte verificada</span>
+  <span class="sb-text">FPG · jogargolfe.fpg.pt (Jan 2026) · Decathlon INESIS 100 (Mar 2020) · PortugalGolfe.pt (Fev 2026)</span>
+</div>
+
+<!-- INTRO STRIP -->
+<div class="intro-strip">
+  <div class="intro-cell">
+    <div class="ic-label">Composição recomendada</div>
+    <div class="ic-value">7 tacos</div>
+    <div class="ic-desc">Set completo substitui os 14 do jogo adulto. Cobre todas as distâncias do tee ao green com espaçamento médio de 15–20 metros entre tacos.</div>
+  </div>
+  <div class="intro-cell">
+    <div class="ic-label">Desconto FPG · Decathlon</div>
+    <div class="ic-value">10%</div>
+    <div class="ic-desc">Alunos do programa "9 Semanas e ½" têm 10% de desconto na compra do kit INESIS 100 nas lojas Decathlon em Portugal.</div>
+  </div>
+  <div class="intro-cell">
+    <div class="ic-label">Limite de handicap</div>
+    <div class="ic-value">HCP &gt; 30</div>
+    <div class="ic-desc">O meio set é adequado para iniciantes (handicap acima de 30). À medida que o jogo evolui, os tacos são substituídos individualmente.</div>
+  </div>
+</div>
+
+<!-- CLUB COLUMN CHART -->
+<div class="clubs-section-title">Os 7 Tacos do Meio Set · Visualização por Loft</div>
+
+<div class="clubs-grid">
+
+  <!-- 1. DRIVER -->
+  <div class="club-col">
+    <div class="club-visual">
+      <div class="club-head" style="width:52px;height:34px;background:var(--c1);border-radius:50% 50% 40% 40%;border:2px solid rgba(0,0,0,0.15)"></div>
+      <div class="club-shaft" style="height:90px"></div>
+      <div class="club-grip" style="height:24px"></div>
+    </div>
+    <div class="club-card2" style="border-top-color:var(--c1)">
+      <div class="cc2-num">Taco 1</div>
+      <div class="cc2-name" style="color:var(--c1)">Driver</div>
+      <div class="cc2-loft" style="color:var(--c1)">14°</div>
+      <div class="cc2-dist">150–200 m<br>iniciante</div>
+      <div class="cc2-shaft">Grafite · 43.5''</div>
+    </div>
+  </div>
+
+  <!-- 2. HÍBRIDO -->
+  <div class="club-col">
+    <div class="club-visual">
+      <div class="club-head" style="width:40px;height:26px;background:var(--c2);border-radius:40% 40% 30% 30%;border:2px solid rgba(0,0,0,0.15)"></div>
+      <div class="club-shaft" style="height:84px"></div>
+      <div class="club-grip" style="height:22px"></div>
+    </div>
+    <div class="club-card2" style="border-top-color:var(--c2)">
+      <div class="cc2-num">Taco 2</div>
+      <div class="cc2-name" style="color:var(--c2)">Híbrido</div>
+      <div class="cc2-loft" style="color:var(--c2)">22°</div>
+      <div class="cc2-dist">120–170 m<br>nº 4/5</div>
+      <div class="cc2-shaft">Grafite · 39''</div>
+    </div>
+  </div>
+
+  <!-- 3. FERRO 6/7 -->
+  <div class="club-col">
+    <div class="club-visual">
+      <div class="club-head" style="width:30px;height:20px;background:var(--c3);border-radius:4px 4px 2px 2px;border:2px solid rgba(0,0,0,0.15)"></div>
+      <div class="club-shaft" style="height:78px"></div>
+      <div class="club-grip" style="height:21px"></div>
+    </div>
+    <div class="club-card2" style="border-top-color:var(--c3)">
+      <div class="cc2-num">Taco 3</div>
+      <div class="cc2-name" style="color:var(--c3)">Ferro 6/7</div>
+      <div class="cc2-loft" style="color:var(--c3)">30°</div>
+      <div class="cc2-dist">90–130 m<br>intermédio</div>
+      <div class="cc2-shaft">Aço · 36.5''</div>
+    </div>
+  </div>
+
+  <!-- 4. FERRO 8/9 -->
+  <div class="club-col">
+    <div class="club-visual">
+      <div class="club-head" style="width:28px;height:18px;background:var(--c4);border-radius:4px 4px 2px 2px;border:2px solid rgba(0,0,0,0.15)"></div>
+      <div class="club-shaft" style="height:74px"></div>
+      <div class="club-grip" style="height:20px"></div>
+    </div>
+    <div class="club-card2" style="border-top-color:var(--c4)">
+      <div class="cc2-num">Taco 4</div>
+      <div class="cc2-name" style="color:var(--c4)">Ferro 8/9</div>
+      <div class="cc2-loft" style="color:var(--c4)">38°</div>
+      <div class="cc2-dist">70–100 m<br>approach</div>
+      <div class="cc2-shaft">Aço · 35.5''</div>
+    </div>
+  </div>
+
+  <!-- 5. PW -->
+  <div class="club-col">
+    <div class="club-visual">
+      <div class="club-head" style="width:26px;height:16px;background:var(--c5);border-radius:4px 4px 2px 2px;border:2px solid rgba(0,0,0,0.15)"></div>
+      <div class="club-shaft" style="height:70px"></div>
+      <div class="club-grip" style="height:20px"></div>
+    </div>
+    <div class="club-card2" style="border-top-color:var(--c5)">
+      <div class="cc2-num">Taco 5</div>
+      <div class="cc2-name" style="color:var(--c5)">Pitching W.</div>
+      <div class="cc2-loft" style="color:var(--c5)">46°</div>
+      <div class="cc2-dist">50–80 m<br>pitch shot</div>
+      <div class="cc2-shaft">Aço · 34.75''</div>
+    </div>
+  </div>
+
+  <!-- 6. SW -->
+  <div class="club-col">
+    <div class="club-visual">
+      <div class="club-head" style="width:25px;height:15px;background:var(--c6);border-radius:4px 4px 2px 2px;border:2px solid rgba(0,0,0,0.15)"></div>
+      <div class="club-shaft" style="height:68px"></div>
+      <div class="club-grip" style="height:20px"></div>
+    </div>
+    <div class="club-card2" style="border-top-color:var(--c6)">
+      <div class="cc2-num">Taco 6</div>
+      <div class="cc2-name" style="color:var(--c6)">Sand W.</div>
+      <div class="cc2-loft" style="color:var(--c6)">55°</div>
+      <div class="cc2-dist">30–60 m<br>bunker / rough</div>
+      <div class="cc2-shaft">Aço · 35.5''</div>
+    </div>
+  </div>
+
+  <!-- 7. PUTTER -->
+  <div class="club-col">
+    <div class="club-visual">
+      <div class="club-head" style="width:34px;height:12px;background:var(--c7);border-radius:3px;border:2px solid rgba(0,0,0,0.15)"></div>
+      <div class="club-shaft" style="height:66px"></div>
+      <div class="club-grip" style="height:22px;width:11px"></div>
+    </div>
+    <div class="club-card2" style="border-top-color:var(--c7)">
+      <div class="cc2-num">Taco 7</div>
+      <div class="cc2-name" style="color:var(--c7)">Putter</div>
+      <div class="cc2-loft" style="color:var(--c7)">4°</div>
+      <div class="cc2-dist">0–25 m<br>green · rolling</div>
+      <div class="cc2-shaft">Aço · 34''</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- DISTANCE RULER -->
+<div class="ruler-section">
+  <div class="ruler-title">Mapa de Distâncias · Jogador Iniciante (INESIS 100)</div>
+
+  <div class="ruler-chart">
+
+    <div class="ruler-row">
+      <div class="ruler-label">Driver<span class="rl-num">Loft 14°</span></div>
+      <div class="ruler-bar-bg">
+        <div class="ruler-bar-fill" style="width:100%;background:var(--c1);animation-delay:.5s"><span>150–200 m</span></div>
+      </div>
+      <div class="ruler-range">~200 m</div>
+    </div>
+
+    <div class="ruler-row">
+      <div class="ruler-label">Híbrido<span class="rl-num">Loft 22°</span></div>
+      <div class="ruler-bar-bg">
+        <div class="ruler-bar-fill" style="width:82%;background:var(--c2);animation-delay:.55s"><span>120–170 m</span></div>
+      </div>
+      <div class="ruler-range">~165 m</div>
+    </div>
+
+    <div class="ruler-row">
+      <div class="ruler-label">Ferro 6/7<span class="rl-num">Loft 30°</span></div>
+      <div class="ruler-bar-bg">
+        <div class="ruler-bar-fill" style="width:64%;background:var(--c3);animation-delay:.6s"><span>90–130 m</span></div>
+      </div>
+      <div class="ruler-range">~130 m</div>
+    </div>
+
+    <div class="ruler-row">
+      <div class="ruler-label">Ferro 8/9<span class="rl-num">Loft 38°</span></div>
+      <div class="ruler-bar-bg">
+        <div class="ruler-bar-fill" style="width:49%;background:var(--c4);animation-delay:.65s"><span>70–100 m</span></div>
+      </div>
+      <div class="ruler-range">~100 m</div>
+    </div>
+
+    <div class="ruler-row">
+      <div class="ruler-label">Pitching W.<span class="rl-num">Loft 46°</span></div>
+      <div class="ruler-bar-bg">
+        <div class="ruler-bar-fill" style="width:38%;background:var(--c5);animation-delay:.7s"><span>50–80 m</span></div>
+      </div>
+      <div class="ruler-range">~75 m</div>
+    </div>
+
+    <div class="ruler-row">
+      <div class="ruler-label">Sand W.<span class="rl-num">Loft 55°</span></div>
+      <div class="ruler-bar-bg">
+        <div class="ruler-bar-fill" style="width:28%;background:var(--c6);animation-delay:.75s"><span>30–60 m</span></div>
+      </div>
+      <div class="ruler-range">~50 m</div>
+    </div>
+
+    <div class="ruler-row">
+      <div class="ruler-label">Putter<span class="rl-num">Loft 4°</span></div>
+      <div class="ruler-bar-bg">
+        <div class="ruler-bar-fill" style="width:12%;background:var(--c7);animation-delay:.8s"><span>0–25 m</span></div>
+      </div>
+      <div class="ruler-range">0–25 m</div>
+    </div>
+
+    <div class="ruler-axis">
+      <div></div>
+      <div class="ruler-ticks">
+        <span class="ruler-tick">0 m</span>
+        <span class="ruler-tick">50 m</span>
+        <span class="ruler-tick">100 m</span>
+        <span class="ruler-tick">150 m</span>
+        <span class="ruler-tick">200 m</span>
+      </div>
+      <div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DETAILS TABLE -->
+<div class="details-section">
+  <div class="clubs-section-title">Características Técnicas Detalhadas · INESIS 100</div>
+  <table class="details-table">
+    <thead>
+      <tr>
+        <th>Taco</th>
+        <th>Loft</th>
+        <th>Comprimento</th>
+        <th>Shaft</th>
+        <th>Cabeça</th>
+        <th>Função principal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <span class="swatch" style="background:var(--c1)"></span>
+          <span class="dt-taco" style="color:var(--c1)">Driver</span>
+          <span class="dt-n">Madeira 1 · 460cc</span>
+        </td>
+        <td><span class="dt-loft" style="color:var(--c1)">14°</span></td>
+        <td>43.5''</td>
+        <td><span class="dt-shaft-pill pill-grafite">Grafite · 70g</span></td>
+        <td>Alumínio 6061 · 460cc</td>
+        <td class="dt-tip"><strong>Tee shot.</strong> Cabeça oversize com shaft encurtado para maior controlo pelo iniciante. Loft de 14° (vs. 9–10° no pro) facilita elevar a bola.</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="swatch" style="background:var(--c2)"></span>
+          <span class="dt-taco" style="color:var(--c2)">Híbrido</span>
+          <span class="dt-n">Nº 4/5 · Rescue</span>
+        </td>
+        <td><span class="dt-loft" style="color:var(--c2)">22°</span></td>
+        <td>39''</td>
+        <td><span class="dt-shaft-pill pill-grafite">Grafite · 55g</span></td>
+        <td>Aço + corpo híbrido</td>
+        <td class="dt-tip"><strong>Fairway longo e rough.</strong> Substitui a Madeira 3 (difícil para iniciantes). Centro de gravidade baixo facilita a elevação da bola em qualquer terreno.</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="swatch" style="background:var(--c3)"></span>
+          <span class="dt-taco" style="color:var(--c3)">Ferro 6/7</span>
+          <span class="dt-n">Ferro médio-longo</span>
+        </td>
+        <td><span class="dt-loft" style="color:var(--c3)">30°</span></td>
+        <td>36.5''</td>
+        <td><span class="dt-shaft-pill pill-aco">Aço · 114g</span></td>
+        <td>Aço inoxidável · Cavity back</td>
+        <td class="dt-tip"><strong>Approach de média distância.</strong> Face larga (cavity back) amplia margem de erro. A dupla numeração 6/7 simplifica a escolha em campo.</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="swatch" style="background:var(--c4)"></span>
+          <span class="dt-taco" style="color:var(--c4)">Ferro 8/9</span>
+          <span class="dt-n">Ferro curto</span>
+        </td>
+        <td><span class="dt-loft" style="color:var(--c4)">38°</span></td>
+        <td>35.5''</td>
+        <td><span class="dt-shaft-pill pill-aco">Aço · 114g</span></td>
+        <td>Aço inoxidável · Cavity back</td>
+        <td class="dt-tip"><strong>Approach curto.</strong> Cobre o gap entre o ferro 6/7 e o PW. A numeração dupla garante espaçamento regular de ~15–20 m em cada passo.</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="swatch" style="background:var(--c5)"></span>
+          <span class="dt-taco" style="color:var(--c5)">Pitching Wedge</span>
+          <span class="dt-n">PW · Wedge de entrada</span>
+        </td>
+        <td><span class="dt-loft" style="color:var(--c5)">46°</span></td>
+        <td>34.75''</td>
+        <td><span class="dt-shaft-pill pill-aco">Aço · 114g</span></td>
+        <td>Aço inoxidável</td>
+        <td class="dt-tip"><strong>Pitch e chip.</strong> Golpe de aproximação ao green. Trajectória alta, maior paragem. O mais versátil do short game para quem começa.</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="swatch" style="background:var(--c6)"></span>
+          <span class="dt-taco" style="color:var(--c6)">Sand Wedge</span>
+          <span class="dt-n">SW · Saída de bunker</span>
+        </td>
+        <td><span class="dt-loft" style="color:var(--c6)">55°</span></td>
+        <td>35.5''</td>
+        <td><span class="dt-shaft-pill pill-aco">Aço · 114g</span></td>
+        <td>Aço inoxidável</td>
+        <td class="dt-tip"><strong>Areia e rough alto.</strong> O loft de 55° garante trajectória muito elevada. Essencial para sair de bunkers com splash shot. Distâncias muito curtas.</td>
+      </tr>
+      <tr>
+        <td>
+          <span class="swatch" style="background:var(--c7)"></span>
+          <span class="dt-taco" style="color:var(--c7)">Putter</span>
+          <span class="dt-n">Oversize · Green</span>
+        </td>
+        <td><span class="dt-loft" style="color:var(--c7)">4°</span></td>
+        <td>34''</td>
+        <td><span class="dt-shaft-pill pill-aco">Aço</span></td>
+        <td>Zamac · cabeça oversize</td>
+        <td class="dt-tip"><strong>Green e rolling.</strong> Cabeça oversize com 2 linhas paralelas para facilitar o alinhamento. Grip TPE com 3 linhas indicadoras para posição das mãos.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- INSIGHT BOX -->
+<div class="insight-box">
+  <div class="ib-icon">💡</div>
+  <div>
+    <div class="ib-title">Porque 7 tacos e não o set convencional de 6?</div>
+    <div class="ib-text">
+      O kit convencional de 6 tacos incluía Putter + Ferros 5, 7, 9, SW e Madeira 3. A FPG e os instrutores identificaram dois problemas: <strong>(1)</strong> o Ferro 5 e a Madeira 3 são tecnicamente exigentes para iniciantes — dificultam a elevação da bola; <strong>(2)</strong> o gap entre o SW e o Ferro 9 era excessivo (mais de 30 m), criando "buracos" na cobertura de distâncias. A solução foi substituir a Madeira 3 por um <strong>Híbrido</strong> (mais fácil no rough), desdobrar os ferros em pares 6/7 e 8/9 (espaçamento médio de 15–20 m), e manter o SW para garantir cobertura nas distâncias curtas.
+    </div>
+  </div>
+</div>
+
+<!-- SIZING GUIDE -->
+<div class="sizing-section">
+  <div class="clubs-section-title">Guia de Tamanho · INESIS 100 (Distância Mão–Solo)</div>
+  <div class="sizing-grid">
+    <div class="sz-cell">
+      <div class="sz-size">T1</div>
+      <div class="sz-cond">Distância mão–solo &lt; 78,5 cm</div>
+      <div class="sz-desc">Para jogadores e jogadoras com altura até aproximadamente 1,75 m. Tacos mais curtos facilitam o controlo do swing e a postura.</div>
+    </div>
+    <div class="sz-cell">
+      <div class="sz-size">T2</div>
+      <div class="sz-cond">Distância mão–solo ≥ 78,5 cm</div>
+      <div class="sz-desc">Para jogadores de maior estatura. Se a medida for exatamente 78,5 cm, a Decathlon recomenda o Tamanho 2. Disponível em versão grafite e aço.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-sources">
+    <strong>Fontes verificadas:</strong><br>
+    [1] FPG · "9 Semanas e ½ / O Equipamento" · jogargolfe.fpg.pt · Jan 2026<br>
+    [2] Decathlon Portugal · "Kit de Golf INESIS 100 – Destro" · decathlon.pt · Mar 2020<br>
+    [3] PortugalGolfe.pt · "Inesis 100 / 120 – Review dos Sets para Iniciantes" · Fev 2026<br>
+    [4] Golf Monthly · "Inesis 100 Seven Club Beginner Set Review" · Nov 2021<br>
+    <strong>Aviso:</strong> Distâncias indicativas para jogador amateur iniciante. Variam com velocidade de swing, terreno e condições de campo.
+  </div>
+  <div class="footer-right">
+    Eurorankings OÜ<br>
+    Maio 2026
+  </div>
+</div>
+
+</div>
+</body>
+</html>

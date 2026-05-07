@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campo de Golfe — Terminologia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a2e1a;
+    --fairway: #2d5016;
+    --grass: #4a7c2f;
+    --sage: #7aab56;
+    --cream: #f5f0e8;
+    --parchment: #ede4d0;
+    --gold: #c9a84c;
+    --sand: #d4b896;
+    --white: #faf8f4;
+    --ink: #1a1a14;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--forest);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--cream);
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 32px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 56px;
+    position: relative;
+  }
+
+  .header::before {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 24px;
+  }
+
+  .header .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .header h1 em {
+    color: var(--sage);
+    font-style: italic;
+  }
+
+  .header .subtitle {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--sand);
+    letter-spacing: 1px;
+    margin-top: 12px;
+  }
+
+  .header::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 24px auto 0;
+  }
+
+  /* COURSE MAP SECTION */
+  .course-map {
+    background: var(--fairway);
+    border-radius: 2px;
+    padding: 40px;
+    margin-bottom: 40px;
+    border: 1px solid rgba(201,168,76,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .course-map::before {
+    content: '⛳';
+    position: absolute;
+    right: 32px;
+    top: 24px;
+    font-size: 48px;
+    opacity: 0.15;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(201,168,76,0.3);
+  }
+
+  /* HOLE DIAGRAM */
+  .hole-diagram {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 24px 0 32px;
+    height: 80px;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+
+  .hole-segment {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    cursor: default;
+    transition: filter 0.2s;
+    position: relative;
+  }
+
+  .hole-segment:hover { filter: brightness(1.2); }
+
+  .seg-tee { background: #8B6914; width: 80px; flex-shrink: 0; border-radius: 40px 0 0 40px; }
+  .seg-fairway { background: var(--grass); flex: 1; }
+  .seg-rough { background: #3d6b20; width: 50px; flex-shrink: 0; }
+  .seg-bunker { background: var(--sand); width: 60px; flex-shrink: 0; }
+  .seg-water { background: #1a6080; width: 60px; flex-shrink: 0; }
+  .seg-green { background: #5dbf3a; width: 100px; flex-shrink: 0; border-radius: 0 40px 40px 0; }
+
+  .seg-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+    text-align: center;
+    line-height: 1.2;
+    padding: 0 6px;
+  }
+
+  .seg-icon { font-size: 18px; }
+
+  /* TERRAIN GRID */
+  .terrain-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .terrain-card {
+    background: rgba(0,0,0,0.25);
+    border-radius: 2px;
+    padding: 18px 20px;
+    border-left: 3px solid var(--gold);
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .terrain-card:hover {
+    transform: translateX(4px);
+    background: rgba(0,0,0,0.35);
+  }
+
+  .terrain-card .tc-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .terrain-card .tc-en {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .terrain-card .tc-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--sand);
+    line-height: 1.5;
+  }
+
+  /* SCORING SECTION */
+  .scoring-section {
+    margin-bottom: 40px;
+  }
+
+  .scoring-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .score-track {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .score-card {
+    flex: 1;
+    min-width: 110px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 2px;
+    padding: 20px 14px;
+    text-align: center;
+    border-top: 4px solid;
+    transition: transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .score-card:hover { transform: translateY(-4px); }
+
+  .score-card::before {
+    content: attr(data-score);
+    position: absolute;
+    bottom: -10px;
+    right: -5px;
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    opacity: 0.06;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .sc-ace { border-color: #FFD700; }
+  .sc-albatross { border-color: #C0C0C0; }
+  .sc-eagle { border-color: #4a9eff; }
+  .sc-birdie { border-color: var(--sage); }
+  .sc-par { border-color: #888; }
+  .sc-bogey { border-color: #e07b3a; }
+  .sc-double { border-color: #cc3333; }
+  .sc-triple { border-color: #8b0000; }
+
+  .sc-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .sc-pt {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--sand);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+
+  .sc-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 4px 8px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .sc-ace .sc-value { background: rgba(255,215,0,0.2); color: #FFD700; }
+  .sc-albatross .sc-value { background: rgba(192,192,192,0.2); color: #C0C0C0; }
+  .sc-eagle .sc-value { background: rgba(74,158,255,0.2); color: #4a9eff; }
+  .sc-birdie .sc-value { background: rgba(122,171,86,0.2); color: var(--sage); }
+  .sc-par .sc-value { background: rgba(136,136,136,0.2); color: #aaa; }
+  .sc-bogey .sc-value { background: rgba(224,123,58,0.2); color: #e07b3a; }
+  .sc-double .sc-value { background: rgba(204,51,51,0.2); color: #cc3333; }
+  .sc-triple .sc-value { background: rgba(139,0,0,0.2); color: #ff6666; }
+
+  /* TWO-COL GLOSSARY */
+  .glossary-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .glossary-block {
+    background: rgba(255,255,255,0.04);
+    border-radius: 2px;
+    padding: 28px 28px;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .glossary-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+  }
+
+  .gloss-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+
+  .gloss-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  .gloss-content {}
+
+  .gloss-term {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--sage);
+  }
+
+  .gloss-en {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    margin-left: 6px;
+    text-transform: uppercase;
+  }
+
+  .gloss-def {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--sand);
+    line-height: 1.5;
+    margin-top: 2px;
+  }
+
+  /* PAR TABLE */
+  .par-section {
+    background: rgba(255,255,255,0.03);
+    border-radius: 2px;
+    padding: 32px;
+    border: 1px solid rgba(255,255,255,0.07);
+    margin-bottom: 40px;
+  }
+
+  .par-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+  }
+
+  .par-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 8px 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .par-table td {
+    padding: 12px 16px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-weight: 300;
+    color: var(--cream);
+    vertical-align: top;
+  }
+
+  .par-table tr:last-child td { border-bottom: none; }
+  .par-table tr:hover td { background: rgba(255,255,255,0.03); }
+
+  .par-table .par-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--sage);
+    width: 60px;
+  }
+
+  .par-table .par-dist {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  /* ETIQUETTE */
+  .etiquette-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .etiq-card {
+    background: var(--fairway);
+    border-radius: 2px;
+    padding: 20px 16px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform 0.2s;
+  }
+
+  .etiq-card:hover { transform: translateY(-3px); }
+
+  .etiq-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .etiq-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .etiq-desc {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--sand);
+    line-height: 1.4;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.5);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .page > * {
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .page > *:nth-child(1) { animation-delay: 0.05s; }
+  .page > *:nth-child(2) { animation-delay: 0.1s; }
+  .page > *:nth-child(3) { animation-delay: 0.15s; }
+  .page > *:nth-child(4) { animation-delay: 0.2s; }
+  .page > *:nth-child(5) { animation-delay: 0.25s; }
+  .page > *:nth-child(6) { animation-delay: 0.3s; }
+  .page > *:nth-child(7) { animation-delay: 0.35s; }
+
+  @media (max-width: 700px) {
+    .terrain-grid { grid-template-columns: 1fr 1fr; }
+    .glossary-section { grid-template-columns: 1fr; }
+    .etiquette-grid { grid-template-columns: repeat(2, 1fr); }
+    .score-card { min-width: 90px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="eyebrow">Guia de Referência</div>
+    <h1>Campo de <em>Golfe</em></h1>
+    <div class="subtitle">Terminologia Completa · Do Tee ao Green</div>
+  </div>
+
+  <!-- COURSE MAP / TERRAIN -->
+  <div class="course-map">
+    <div class="section-label">Anatomia de um Buraco</div>
+
+    <div class="hole-diagram">
+      <div class="hole-segment seg-tee">
+        <span class="seg-icon">🏌️</span>
+        <span class="seg-name">Tee Box</span>
+      </div>
+      <div class="hole-segment seg-fairway">
+        <span class="seg-icon">🟢</span>
+        <span class="seg-name">Fairway</span>
+      </div>
+      <div class="hole-segment seg-rough">
+        <span class="seg-name">Rough</span>
+      </div>
+      <div class="hole-segment seg-bunker">
+        <span class="seg-icon">🏖</span>
+        <span class="seg-name">Bunker</span>
+      </div>
+      <div class="hole-segment seg-water">
+        <span class="seg-icon">💧</span>
+        <span class="seg-name">Water Hazard</span>
+      </div>
+      <div class="hole-segment seg-green">
+        <span class="seg-icon">⛳</span>
+        <span class="seg-name">Green</span>
+      </div>
+    </div>
+
+    <div class="terrain-grid">
+      <div class="terrain-card">
+        <div class="tc-name">Tee Box</div>
+        <div class="tc-en">Zona de saída</div>
+        <div class="tc-desc">Área marcada onde cada buraco começa. As cores das marcas indicam dificuldade: azul (profissional), branco (masculino amateur), amarelo (sénior), vermelho (feminino).</div>
+      </div>
+      <div class="terrain-card">
+        <div class="tc-name">Fairway</div>
+        <div class="tc-en">Corredor principal</div>
+        <div class="tc-desc">Relva curta entre o tee e o green. Golpear aqui é o ideal — dá maior controlo e distância à bola.</div>
+      </div>
+      <div class="terrain-card">
+        <div class="tc-name">Rough</div>
+        <div class="tc-en">Zona difícil</div>
+        <div class="tc-desc">Relva alta que bordeja o fairway. Penaliza as bolas fora de rota, dificultando o golpe seguinte.</div>
+      </div>
+      <div class="terrain-card">
+        <div class="tc-name">Bunker</div>
+        <div class="tc-en">Armadilha de areia</div>
+        <div class="tc-desc">Cova de areia estrategicamente colocada. Requer um golpe especial (splash shot) para sair sem penalização.</div>
+      </div>
+      <div class="terrain-card">
+        <div class="tc-name">Green</div>
+        <div class="tc-en">Campo de putting</div>
+        <div class="tc-desc">Superfície ultra-curta onde o buraco e a bandeira estão situados. É aqui que se realizam os putts finais.</div>
+      </div>
+      <div class="terrain-card">
+        <div class="tc-name">Obstáculo de Água</div>
+        <div class="tc-en">Water Hazard</div>
+        <div class="tc-desc">Lagos, riachos ou oceano. Bola dentro = penalização de 1 stroke e drop obrigatório. Evitar é sempre a estratégia certa.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCORING -->
+  <div class="scoring-section">
+    <div class="scoring-title">Sistema de Pontuação</div>
+    <div class="score-track">
+      <div class="score-card sc-ace" data-score="-4">
+        <div class="sc-label">Hole in One</div>
+        <div class="sc-pt">Ás / Ace</div>
+        <div class="sc-value">1 pancada</div>
+      </div>
+      <div class="score-card sc-albatross" data-score="-3">
+        <div class="sc-label">Albatross</div>
+        <div class="sc-pt">Duplo Eagle</div>
+        <div class="sc-value">Par − 3</div>
+      </div>
+      <div class="score-card sc-eagle" data-score="-2">
+        <div class="sc-label">Eagle</div>
+        <div class="sc-pt">Águia</div>
+        <div class="sc-value">Par − 2</div>
+      </div>
+      <div class="score-card sc-birdie" data-score="-1">
+        <div class="sc-label">Birdie</div>
+        <div class="sc-pt">Pássaro</div>
+        <div class="sc-value">Par − 1</div>
+      </div>
+      <div class="score-card sc-par" data-score="0">
+        <div class="sc-label">Par</div>
+        <div class="sc-pt">Referência</div>
+        <div class="sc-value">Exato</div>
+      </div>
+      <div class="score-card sc-bogey" data-score="+1">
+        <div class="sc-label">Bogey</div>
+        <div class="sc-pt">Acima</div>
+        <div class="sc-value">Par + 1</div>
+      </div>
+      <div class="score-card sc-double" data-score="+2">
+        <div class="sc-label">Double Bogey</div>
+        <div class="sc-pt">Duplo</div>
+        <div class="sc-value">Par + 2</div>
+      </div>
+      <div class="score-card sc-triple" data-score="+3">
+        <div class="sc-label">Triple Bogey</div>
+        <div class="sc-pt">Triplo</div>
+        <div class="sc-value">Par + 3</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAR TABLE -->
+  <div class="par-section">
+    <div class="section-label">Classificação dos Buracos por Par</div>
+    <table class="par-table">
+      <thead>
+        <tr>
+          <th>Par</th>
+          <th>Distância Típica</th>
+          <th>Estratégia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="par-num">3</td>
+          <td><span class="par-dist">até ~220 m</span></td>
+          <td>Tiro direto para o green. Birdie expectável para jogadores de elite. Sem fairway relevante.</td>
+        </tr>
+        <tr>
+          <td class="par-num">4</td>
+          <td><span class="par-dist">~220 – 430 m</span></td>
+          <td>Tee shot para o fairway + approach shot para o green + 2 putts. O buraco mais comum num campo de 18 buracos.</td>
+        </tr>
+        <tr>
+          <td class="par-num">5</td>
+          <td><span class="par-dist">430 m ou mais</span></td>
+          <td>3 pancadas para o green ou 2 com potência excepcional (reaching in two). Oportunidade real de Eagle.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="glossary-section">
+    <div class="glossary-block">
+      <h3>Terminologia de Jogo</h3>
+
+      <div class="gloss-item">
+        <div class="gloss-dot"></div>
+        <div class="gloss-content">
+          <div><span class="gloss-term">Handicap</span></div>
+          <div class="gloss-def">Índice de nivelamento que ajusta a pontuação ao nível do jogador. Zero = scratch player (profissional). Permite que jogadores de níveis diferentes compitam.</div>
+        </div>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-dot"></div>
+        <div class="gloss-content">
+          <div><span class="gloss-term">Stroke</span> <span class="gloss-en">Pancada</span></div>
+          <div class="gloss-def">Cada tentativa de golpear a bola conta como um stroke, independentemente de a acertar ou não.</div>
+        </div>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-dot"></div>
+        <div class="gloss-content">
+          <div><span class="gloss-term">Dogleg</span></div>
+          <div class="gloss-def">Buraco cuja trajetória faz uma curva acentuada à esquerda ou à direita, obrigando a uma estratégia de posicionamento no tee shot.</div>
+        </div>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-dot"></div>
+        <div class="gloss-content">
+          <div><span class="gloss-term">Approach Shot</span></div>
+          <div class="gloss-def">Golpe de aproximação ao green, geralmente o 2.º ou 3.º tiro. Precisão > potência.</div>
+        </div>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-dot"></div>
+        <div class="gloss-content">
+          <div><span class="gloss-term">Putt</span></div>
+          <div class="gloss-def">Golpe suave realizado no green com o putter. Um jogo ganha-se ou perde-se frequentemente no putting.</div>
+        </div>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-dot"></div>
+        <div class="gloss-content">
+          <div><span class="gloss-term">Mulligan</span></div>
+          <div class="gloss-def">Segunda tentativa informal, sem penalização. Não existe nas regras oficiais — é o "segundo café" do golfe.</div>
+        </div>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-dot"></div>
+        <div class="gloss-content">
+          <div><span class="gloss-term">Fore!</span></div>
+          <div class="gloss-def">Grito de alerta quando a bola vai em direção a outros jogadores. A palavra mais importante no vocabulário do campo.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glossary-block">
+      <h3>Tipos de Campo e Clube</h3>
+
+      <div class="gloss-item">
+        <div class="gloss-dot"></div>
+        <div class="gloss-content">
+          <div><span class="gloss-term">Links</span></div>
+          <div class="gloss-def">Campo costeiro de origem escocesa/irlandesa, sem árvores, com ventos fortes e terreno ondulado natural. Considerado o formato mais autêntico.</div>
+        </div>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-dot"></div>
+        <div class="gloss-content">
+          <div><span class="gloss-term">Parkland</span></div>
+          <div class="gloss-def">Campo arbóreo em ambiente de parque, com fairways definidos por árvores. A maioria dos campos europeus continentais é deste tipo.</div>
+        </div>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-dot"></div>
+        <div class="gloss-content">
+          <div><span class="gloss-term">Front / Back Nine</span></div>
+          <div class="gloss-def">Divisão dos 18 buracos em dois grupos de 9. O front nine são os buracos 1–9, o back nine os 10–18.</div>
+        </div>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-dot"></div>
+        <div class="gloss-content">
+          <div><span class="gloss-term">19.º Buraco</span></div>
+          <div class="gloss-def">Linguagem coloquial para o bar/restaurante do clubhouse. O buraco onde todos ficam bem acima do par.</div>
+        </div>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-dot"></div>
+        <div class="gloss-content">
+          <div><span class="gloss-term">Caddie</span></div>
+          <div class="gloss-def">Assistente que transporta o saco e aconselha o jogador sobre distâncias, vento e escolha de clube. Nos majors, pode fazer a diferença.</div>
+        </div>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-dot"></div>
+        <div class="gloss-content">
+          <div><span class="gloss-term">Divot</span></div>
+          <div class="gloss-def">Pedaço de relva arrancado durante um golpe. Etiqueta obriga a recolocá-lo ou a usar areia de reparação.</div>
+        </div>
+      </div>
+
+      <div class="gloss-item">
+        <div class="gloss-dot"></div>
+        <div class="gloss-content">
+          <div><span class="gloss-term">Scratch Player</span></div>
+          <div class="gloss-def">Jogador com handicap zero — joga ao par do campo. O benchmark de excelência no golfe amateur.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ETIQUETTE -->
+  <div class="etiquette-grid">
+    <div class="etiq-card">
+      <span class="etiq-icon">🤫</span>
+      <div class="etiq-title">Silêncio</div>
+      <div class="etiq-desc">Nunca fale ou se mexa durante o swing do companheiro.</div>
+    </div>
+    <div class="etiq-card">
+      <span class="etiq-icon">⏩</span>
+      <div class="etiq-title">Pace of Play</div>
+      <div class="etiq-desc">Mantenha o ritmo. Um campo de 18 buracos deve demorar ~4 horas.</div>
+    </div>
+    <div class="etiq-card">
+      <span class="etiq-icon">🔧</span>
+      <div class="etiq-title">Reparar</div>
+      <div class="etiq-desc">Repare sempre pitch marks no green e divots no fairway.</div>
+    </div>
+    <div class="etiq-card">
+      <span class="etiq-icon">📵</span>
+      <div class="etiq-title">Telemóvel</div>
+      <div class="etiq-desc">Modo silencioso obrigatório. Chamadas telefónicas apenas fora do campo.</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>Campo de Golfe · Terminologia de Referência · Eurorankings OÜ</p>
+  </div>
+
+</div>
+</body>
+</html>

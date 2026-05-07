@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tacos de Golfe — Terminologia</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0e0e;
+  --panel: #161616;
+  --border: #2a2a2a;
+  --gold: #c8a84b;
+  --gold-dim: rgba(200,168,75,0.15);
+  --silver: #9eaab5;
+  --white: #f0ede6;
+  --muted: #6b6b6b;
+  --red: #c0392b;
+  --blue: #2980b9;
+  --green: #27ae60;
+  --orange: #e67e22;
+  --purple: #8e44ad;
+
+  --driver-c: #c0392b;
+  --wood-c: #8e44ad;
+  --hybrid-c: #16a085;
+  --iron-c: #2980b9;
+  --wedge-c: #e67e22;
+  --putter-c: #27ae60;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  font-family: 'Libre Baskerville', Georgia, serif;
+  color: var(--white);
+  min-height: 100vh;
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 52px 32px 48px;
+}
+
+/* ── HEADER ── */
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  margin-bottom: 52px;
+  gap: 24px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 32px;
+}
+
+.header-left .kicker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.header-left h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 8vw, 96px);
+  line-height: 0.9;
+  letter-spacing: 2px;
+  color: var(--white);
+}
+
+.header-left h1 span {
+  color: var(--gold);
+  display: block;
+}
+
+.header-right {
+  text-align: right;
+}
+
+.header-right .stat {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.header-right .stat b {
+  color: var(--silver);
+  font-weight: 500;
+}
+
+/* ── BAG OVERVIEW ── */
+.bag-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+  margin-bottom: 40px;
+  border: 1px solid var(--border);
+}
+
+.bag-cell {
+  padding: 20px 12px;
+  text-align: center;
+  border-top: 4px solid;
+  cursor: default;
+  transition: background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.bag-cell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.bag-cell:hover::after { opacity: 1; }
+
+.bag-cell.driver  { border-color: var(--driver-c); }
+.bag-cell.driver::after  { background: rgba(192,57,43,0.08); }
+.bag-cell.wood    { border-color: var(--wood-c); }
+.bag-cell.wood::after    { background: rgba(142,68,173,0.08); }
+.bag-cell.hybrid  { border-color: var(--hybrid-c); }
+.bag-cell.hybrid::after  { background: rgba(22,160,133,0.08); }
+.bag-cell.iron    { border-color: var(--iron-c); }
+.bag-cell.iron::after    { background: rgba(41,128,185,0.08); }
+.bag-cell.wedge   { border-color: var(--wedge-c); }
+.bag-cell.wedge::after   { background: rgba(230,126,34,0.08); }
+.bag-cell.putter  { border-color: var(--putter-c); }
+.bag-cell.putter::after  { background: rgba(39,174,96,0.08); }
+
+.bc-icon { font-size: 32px; margin-bottom: 8px; display: block; }
+
+.bc-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.bc-count {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+/* ── MAIN GRID ── */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+/* ── CLUB CARD ── */
+.club-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.club-card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.club-card-header .cc-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  line-height: 1;
+  opacity: 0.2;
+  min-width: 48px;
+}
+
+.club-card-header .cc-info {}
+
+.club-card-header .cc-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.club-card-header .cc-pt {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.club-card-header .cc-badge {
+  margin-left: auto;
+  padding: 6px 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.cc-body {
+  padding: 20px 24px;
+}
+
+.cc-desc {
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.7;
+  color: #b8b0a0;
+  margin-bottom: 16px;
+  border-left: 2px solid var(--border);
+  padding-left: 14px;
+}
+
+/* stat bars */
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  width: 68px;
+  flex-shrink: 0;
+}
+
+.stat-bar-wrap {
+  flex: 1;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.stat-bar {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+
+.stat-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--silver);
+  width: 70px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* sub-types */
+.subtypes {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.subtype-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  padding: 4px 10px;
+  border-radius: 2px;
+  border: 1px solid;
+  text-transform: uppercase;
+}
+
+/* color variants */
+.driver .club-card-header { border-bottom-color: rgba(192,57,43,0.3); }
+.driver .cc-num { color: var(--driver-c); }
+.driver .cc-name { color: var(--driver-c); }
+.driver .cc-pt { color: rgba(192,57,43,0.7); }
+.driver .cc-badge { background: rgba(192,57,43,0.15); color: var(--driver-c); border: 1px solid rgba(192,57,43,0.3); }
+.driver .stat-bar { background: var(--driver-c); }
+.driver .subtype-tag { border-color: rgba(192,57,43,0.4); color: rgba(192,57,43,0.9); }
+
+.wood .cc-num { color: var(--wood-c); }
+.wood .cc-name { color: var(--wood-c); }
+.wood .cc-pt { color: rgba(142,68,173,0.7); }
+.wood .cc-badge { background: rgba(142,68,173,0.15); color: var(--wood-c); border: 1px solid rgba(142,68,173,0.3); }
+.wood .stat-bar { background: var(--wood-c); }
+.wood .subtype-tag { border-color: rgba(142,68,173,0.4); color: rgba(142,68,173,0.9); }
+
+.hybrid .cc-num { color: var(--hybrid-c); }
+.hybrid .cc-name { color: var(--hybrid-c); }
+.hybrid .cc-pt { color: rgba(22,160,133,0.7); }
+.hybrid .cc-badge { background: rgba(22,160,133,0.15); color: var(--hybrid-c); border: 1px solid rgba(22,160,133,0.3); }
+.hybrid .stat-bar { background: var(--hybrid-c); }
+.hybrid .subtype-tag { border-color: rgba(22,160,133,0.4); color: rgba(22,160,133,0.9); }
+
+.iron .cc-num { color: var(--iron-c); }
+.iron .cc-name { color: var(--iron-c); }
+.iron .cc-pt { color: rgba(41,128,185,0.7); }
+.iron .cc-badge { background: rgba(41,128,185,0.15); color: var(--iron-c); border: 1px solid rgba(41,128,185,0.3); }
+.iron .stat-bar { background: var(--iron-c); }
+.iron .subtype-tag { border-color: rgba(41,128,185,0.4); color: rgba(41,128,185,0.9); }
+
+.wedge .cc-num { color: var(--wedge-c); }
+.wedge .cc-name { color: var(--wedge-c); }
+.wedge .cc-pt { color: rgba(230,126,34,0.7); }
+.wedge .cc-badge { background: rgba(230,126,34,0.15); color: var(--wedge-c); border: 1px solid rgba(230,126,34,0.3); }
+.wedge .stat-bar { background: var(--wedge-c); }
+.wedge .subtype-tag { border-color: rgba(230,126,34,0.4); color: rgba(230,126,34,0.9); }
+
+.putter .cc-num { color: var(--putter-c); }
+.putter .cc-name { color: var(--putter-c); }
+.putter .cc-pt { color: rgba(39,174,96,0.7); }
+.putter .cc-badge { background: rgba(39,174,96,0.15); color: var(--putter-c); border: 1px solid rgba(39,174,96,0.3); }
+.putter .stat-bar { background: var(--putter-c); }
+.putter .subtype-tag { border-color: rgba(39,174,96,0.4); color: rgba(39,174,96,0.9); }
+
+/* ── DISTANCE CHART ── */
+.dist-section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 32px;
+  margin-bottom: 40px;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.dist-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dist-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 90px;
+  align-items: center;
+  gap: 16px;
+}
+
+.dist-name {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--silver);
+}
+
+.dist-bar-wrap {
+  height: 20px;
+  background: var(--border);
+  border-radius: 1px;
+  overflow: hidden;
+  position: relative;
+}
+
+.dist-bar {
+  height: 100%;
+  border-radius: 1px;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  position: relative;
+}
+
+.dist-range {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  text-align: right;
+  color: var(--muted);
+}
+
+/* ── ANATOMY ── */
+.anatomy-section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 32px;
+  margin-bottom: 40px;
+}
+
+.anatomy-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.club-svg-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.anatomy-terms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.anat-item {
+  border-left: 2px solid var(--gold);
+  padding-left: 12px;
+}
+
+.anat-term {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: var(--white);
+}
+
+.anat-en {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.anat-def {
+  font-size: 12px;
+  color: #888;
+  margin-top: 3px;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+/* ── LOFT TABLE ── */
+.loft-section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 32px;
+  margin-bottom: 40px;
+}
+
+.loft-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.loft-table th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 8px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.loft-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  vertical-align: middle;
+  color: #b8b0a0;
+}
+
+.loft-table tr:last-child td { border-bottom: none; }
+.loft-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.loft-table .taco {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: var(--white);
+}
+
+.loft-table .loft-bar {
+  height: 6px;
+  border-radius: 3px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 8px;
+}
+
+/* ── GLOSSARY ── */
+.gloss-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.gloss-item {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 18px 20px;
+  border-bottom: 3px solid var(--gold);
+  transition: transform 0.2s;
+}
+
+.gloss-item:hover { transform: translateY(-3px); }
+
+.gl-term {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+
+.gl-en {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.gl-def {
+  font-size: 12px;
+  font-style: italic;
+  color: #888;
+  line-height: 1.5;
+}
+
+/* ── FOOTER ── */
+.footer {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer p {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.page > * {
+  animation: fadeUp 0.45s ease both;
+}
+.page > *:nth-child(1){animation-delay:.05s}
+.page > *:nth-child(2){animation-delay:.1s}
+.page > *:nth-child(3){animation-delay:.15s}
+.page > *:nth-child(4){animation-delay:.2s}
+.page > *:nth-child(5){animation-delay:.25s}
+.page > *:nth-child(6){animation-delay:.3s}
+.page > *:nth-child(7){animation-delay:.35s}
+.page > *:nth-child(8){animation-delay:.4s}
+
+@keyframes barGrow {
+  from { width: 0; }
+}
+
+.stat-bar, .dist-bar { animation: barGrow 1.2s ease both; animation-delay: 0.4s; }
+
+@media (max-width: 720px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .bag-strip { grid-template-columns: repeat(3,1fr); }
+  .anatomy-grid { grid-template-columns: 1fr; }
+  .gloss-strip { grid-template-columns: 1fr 1fr; }
+  .header { grid-template-columns: 1fr; }
+  .dist-row { grid-template-columns: 100px 1fr 80px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="kicker">Guia de Referência Completo</div>
+    <h1>Tacos de<span>Golfe</span></h1>
+  </div>
+  <div class="header-right">
+    <div class="stat">Máx. no saco <b>14 tacos</b></div>
+    <div class="stat">Regra R&A <b>4-4a</b></div>
+    <div class="stat">Penalização <b>2 strokes/taco extra</b></div>
+  </div>
+</div>
+
+<!-- BAG STRIP -->
+<div class="bag-strip">
+  <div class="bag-cell driver">
+    <span class="bc-icon">🏌️</span>
+    <div class="bc-name">Driver</div>
+    <div class="bc-count">1 taco · Wood 1</div>
+  </div>
+  <div class="bag-cell wood">
+    <span class="bc-icon">🪵</span>
+    <div class="bc-name">Fairway Woods</div>
+    <div class="bc-count">2–3 tacos · #3, #5, #7</div>
+  </div>
+  <div class="bag-cell hybrid">
+    <span class="bc-icon">🔀</span>
+    <div class="bc-name">Híbridos</div>
+    <div class="bc-count">1–3 tacos · rescue</div>
+  </div>
+  <div class="bag-cell iron">
+    <span class="bc-icon">⚙️</span>
+    <div class="bc-name">Ferros</div>
+    <div class="bc-count">4–7 tacos · #3 a #9</div>
+  </div>
+  <div class="bag-cell wedge">
+    <span class="bc-icon">🔧</span>
+    <div class="bc-name">Wedges</div>
+    <div class="bc-count">2–4 tacos · PW SW LW</div>
+  </div>
+  <div class="bag-cell putter">
+    <span class="bc-icon">🎯</span>
+    <div class="bc-name">Putter</div>
+    <div class="bc-count">1 taco · green</div>
+  </div>
+</div>
+
+<!-- CLUB CARDS -->
+<div class="main-grid">
+
+  <!-- DRIVER -->
+  <div class="club-card driver">
+    <div class="club-card-header">
+      <div class="cc-num">01</div>
+      <div class="cc-info">
+        <div class="cc-name">Driver</div>
+        <div class="cc-pt">Madeira 1 · Tee Shot</div>
+      </div>
+      <div class="cc-badge">200–320 m</div>
+    </div>
+    <div class="cc-body">
+      <div class="cc-desc">O taco mais longo e mais potente do saco. Cabeça volumosa de titânio ou carbono. Serve exclusivamente para o primeiro golpe a partir do tee. Loft entre 8° e 12°.</div>
+      <div class="stat-row">
+        <span class="stat-label">Distância</span>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:100%"></div></div>
+        <span class="stat-val">máx. ~320 m</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Precisão</span>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:28%"></div></div>
+        <span class="stat-val">baixa</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Loft</span>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:14%"></div></div>
+        <span class="stat-val">8°– 12°</span>
+      </div>
+      <div class="subtypes">
+        <span class="subtype-tag">Titanium</span>
+        <span class="subtype-tag">Carbon Face</span>
+        <span class="subtype-tag">Adjustable Hosel</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAIRWAY WOODS -->
+  <div class="club-card wood">
+    <div class="club-card-header">
+      <div class="cc-num">03</div>
+      <div class="cc-info">
+        <div class="cc-name">Fairway Woods</div>
+        <div class="cc-pt">Madeiras · Longa Distância</div>
+      </div>
+      <div class="cc-badge">180–260 m</div>
+    </div>
+    <div class="cc-body">
+      <div class="cc-desc">Madeiras numeradas de 3 a 7. Cabeça mais pequena que o driver. Usadas do fairway ou do tee em buracos par-3 longos. O 3-Wood é o preferido para "reaching in two" em par-5.</div>
+      <div class="stat-row">
+        <span class="stat-label">Distância</span>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:82%"></div></div>
+        <span class="stat-val">~230 m avg.</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Precisão</span>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:44%"></div></div>
+        <span class="stat-val">média</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Loft</span>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:26%"></div></div>
+        <span class="stat-val">13°– 21°</span>
+      </div>
+      <div class="subtypes">
+        <span class="subtype-tag">3-Wood</span>
+        <span class="subtype-tag">5-Wood</span>
+        <span class="subtype-tag">7-Wood</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HYBRIDS -->
+  <div class="club-card hybrid">
+    <div class="club-card-header">
+      <div class="cc-num">↔</div>
+      <div class="cc-info">
+        <div class="cc-name">Híbridos</div>
+        <div class="cc-pt">Rescue / Utility</div>
+      </div>
+      <div class="cc-badge">160–220 m</div>
+    </div>
+    <div class="cc-body">
+      <div class="cc-desc">Cruzamento entre madeira e ferro. Centro de gravidade baixo, mais fáceis de usar no rough. Substituem os ferros longos (2, 3, 4) que exigem grande técnica. O favorito dos amadores.</div>
+      <div class="stat-row">
+        <span class="stat-label">Distância</span>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:65%"></div></div>
+        <span class="stat-val">~190 m avg.</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Precisão</span>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:60%"></div></div>
+        <span class="stat-val">boa</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Loft</span>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:36%"></div></div>
+        <span class="stat-val">18°– 28°</span>
+      </div>
+      <div class="subtypes">
+        <span class="subtype-tag">Rescue</span>
+        <span class="subtype-tag">Utility Iron</span>
+        <span class="subtype-tag">Driving Iron</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- IRONS -->
+  <div class="club-card iron">
+    <div class="club-card-header">
+      <div class="cc-num">07</div>
+      <div class="cc-info">
+        <div class="cc-name">Ferros</div>
+        <div class="cc-pt">Irons · Precisão</div>
+      </div>
+      <div class="cc-badge">100–200 m</div>
+    </div>
+    <div class="cc-body">
+      <div class="cc-desc">Cabeça chata de aço forjado ou fundido. Numerados de 1 a 9: número mais alto = loft maior = menos distância, mais altura. Ferros curtos (#7–9) dominam a abordagem ao green.</div>
+      <div class="stat-row">
+        <span class="stat-label">Distância</span>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:55%"></div></div>
+        <span class="stat-val">varia por nº</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Precisão</span>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:78%"></div></div>
+        <span class="stat-val">alta</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Loft</span>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:55%"></div></div>
+        <span class="stat-val">20°– 46°</span>
+      </div>
+      <div class="subtypes">
+        <span class="subtype-tag">Long Irons 2–4</span>
+        <span class="subtype-tag">Mid Irons 5–7</span>
+        <span class="subtype-tag">Short Irons 8–9</span>
+        <span class="subtype-tag">Blade vs Cavity</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEDGES -->
+  <div class="club-card wedge">
+    <div class="club-card-header">
+      <div class="cc-num">∧</div>
+      <div class="cc-info">
+        <div class="cc-name">Wedges</div>
+        <div class="cc-pt">Curta Distância · Especialistas</div>
+      </div>
+      <div class="cc-badge">30–130 m</div>
+    </div>
+    <div class="cc-body">
+      <div class="cc-desc">Os tacos de precisão cirúrgica. Alto loft para trajetórias elevadas, máximo backspin. Essenciais para sair de bunkers e para o "short game". Um bom wedge game equivale a 30% dos strokes.</div>
+      <div class="stat-row">
+        <span class="stat-label">Distância</span>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:30%"></div></div>
+        <span class="stat-val">até ~130 m</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Precisão</span>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:92%"></div></div>
+        <span class="stat-val">máxima</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Loft</span>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:82%"></div></div>
+        <span class="stat-val">44°– 64°</span>
+      </div>
+      <div class="subtypes">
+        <span class="subtype-tag">PW – Pitching</span>
+        <span class="subtype-tag">GW – Gap</span>
+        <span class="subtype-tag">SW – Sand</span>
+        <span class="subtype-tag">LW – Lob</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PUTTER -->
+  <div class="club-card putter">
+    <div class="club-card-header">
+      <div class="cc-num">●</div>
+      <div class="cc-info">
+        <div class="cc-name">Putter</div>
+        <div class="cc-pt">Green · Golpe Final</div>
+      </div>
+      <div class="cc-badge">0 – 30 m</div>
+    </div>
+    <div class="cc-body">
+      <div class="cc-desc">O taco mais usado de todo o round — ~40% dos golpes. Cabeça plana, loft mínimo (~3–4°). Rola a bola em vez de a lançar. Existe em três geometrias principais: blade, mallet e mid-mallet.</div>
+      <div class="stat-row">
+        <span class="stat-label">Distância</span>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:10%"></div></div>
+        <span class="stat-val">0 – 30 m</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Precisão</span>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:100%"></div></div>
+        <span class="stat-val">absoluta</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Loft</span>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:4%"></div></div>
+        <span class="stat-val">2°– 5°</span>
+      </div>
+      <div class="subtypes">
+        <span class="subtype-tag">Blade</span>
+        <span class="subtype-tag">Mallet</span>
+        <span class="subtype-tag">Mid-Mallet</span>
+        <span class="subtype-tag">Face-Balanced</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- DISTANCE CHART -->
+<div class="dist-section">
+  <div class="section-title">Mapa de Distâncias · Jogador Amateur Masculino</div>
+  <div class="dist-chart">
+
+    <div class="dist-row">
+      <span class="dist-name">Driver (1W)</span>
+      <div class="dist-bar-wrap">
+        <div class="dist-bar" style="width:100%; background: var(--driver-c);"></div>
+      </div>
+      <span class="dist-range">210–280 m</span>
+    </div>
+    <div class="dist-row">
+      <span class="dist-name">3-Wood</span>
+      <div class="dist-bar-wrap">
+        <div class="dist-bar" style="width:84%; background: var(--wood-c);"></div>
+      </div>
+      <span class="dist-range">180–240 m</span>
+    </div>
+    <div class="dist-row">
+      <span class="dist-name">5-Wood</span>
+      <div class="dist-bar-wrap">
+        <div class="dist-bar" style="width:74%; background: var(--wood-c);"></div>
+      </div>
+      <span class="dist-range">160–215 m</span>
+    </div>
+    <div class="dist-row">
+      <span class="dist-name">Híbrido 3</span>
+      <div class="dist-bar-wrap">
+        <div class="dist-bar" style="width:70%; background: var(--hybrid-c);"></div>
+      </div>
+      <span class="dist-range">170–210 m</span>
+    </div>
+    <div class="dist-row">
+      <span class="dist-name">Ferro 5</span>
+      <div class="dist-bar-wrap">
+        <div class="dist-bar" style="width:60%; background: var(--iron-c);"></div>
+      </div>
+      <span class="dist-range">155–185 m</span>
+    </div>
+    <div class="dist-row">
+      <span class="dist-name">Ferro 7</span>
+      <div class="dist-bar-wrap">
+        <div class="dist-bar" style="width:50%; background: var(--iron-c);"></div>
+      </div>
+      <span class="dist-range">130–160 m</span>
+    </div>
+    <div class="dist-row">
+      <span class="dist-name">Ferro 9</span>
+      <div class="dist-bar-wrap">
+        <div class="dist-bar" style="width:38%; background: var(--iron-c);"></div>
+      </div>
+      <span class="dist-range">100–130 m</span>
+    </div>
+    <div class="dist-row">
+      <span class="dist-name">PW (Pitching)</span>
+      <div class="dist-bar-wrap">
+        <div class="dist-bar" style="width:33%; background: var(--wedge-c);"></div>
+      </div>
+      <span class="dist-range">90–120 m</span>
+    </div>
+    <div class="dist-row">
+      <span class="dist-name">SW (Sand)</span>
+      <div class="dist-bar-wrap">
+        <div class="dist-bar" style="width:22%; background: var(--wedge-c);"></div>
+      </div>
+      <span class="dist-range">60–90 m</span>
+    </div>
+    <div class="dist-row">
+      <span class="dist-name">LW (Lob)</span>
+      <div class="dist-bar-wrap">
+        <div class="dist-bar" style="width:14%; background: var(--wedge-c);"></div>
+      </div>
+      <span class="dist-range">30–60 m</span>
+    </div>
+    <div class="dist-row">
+      <span class="dist-name">Putter</span>
+      <div class="dist-bar-wrap">
+        <div class="dist-bar" style="width:8%; background: var(--putter-c);"></div>
+      </div>
+      <span class="dist-range">0–30 m</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ANATOMY -->
+<div class="anatomy-section">
+  <div class="section-title">Anatomia do Taco</div>
+  <div class="anatomy-grid">
+    <div class="club-svg-wrap">
+      <svg viewBox="0 0 140 420" width="140" height="420" xmlns="http://www.w3.org/2000/svg">
+        <!-- Grip -->
+        <rect x="57" y="10" width="26" height="90" rx="13" fill="#3a3a3a" stroke="#c8a84b" stroke-width="1.5"/>
+        <text x="70" y="60" text-anchor="middle" fill="#c8a84b" font-size="9" font-family="IBM Plex Mono">GRIP</text>
+        <!-- Shaft -->
+        <rect x="66" y="98" width="8" height="220" rx="4" fill="#555" stroke="#444" stroke-width="1"/>
+        <text x="90" y="210" fill="#666" font-size="8" font-family="IBM Plex Mono">SHAFT</text>
+        <line x1="84" y1="200" x2="74" y2="200" stroke="#555" stroke-width="1"/>
+        <!-- Hosel -->
+        <rect x="63" y="314" width="14" height="28" rx="3" fill="#666" stroke="#888" stroke-width="1"/>
+        <text x="90" y="332" fill="#666" font-size="8" font-family="IBM Plex Mono">HOSEL</text>
+        <line x1="88" y1="325" x2="77" y2="325" stroke="#555" stroke-width="1"/>
+        <!-- Head (iron shape) -->
+        <path d="M35 340 Q30 342 28 360 L28 390 Q28 400 38 402 L102 402 Q112 400 112 390 L112 360 Q110 342 105 340 Z" fill="#4a4a4a" stroke="#777" stroke-width="1.5"/>
+        <!-- Face -->
+        <rect x="30" y="342" width="4" height="58" rx="2" fill="#c8a84b" opacity="0.8"/>
+        <text x="70" y="375" text-anchor="middle" fill="#999" font-size="8" font-family="IBM Plex Mono">HEAD</text>
+        <!-- Sole -->
+        <text x="70" y="415" text-anchor="middle" fill="#555" font-size="7" font-family="IBM Plex Mono">SOLE</text>
+        <!-- Grooves lines on face -->
+        <line x1="34" y1="350" x2="34" y2="395" stroke="#c8a84b" stroke-width="0.5" opacity="0.4"/>
+        <line x1="31" y1="355" x2="37" y2="355" stroke="#aaa" stroke-width="0.3"/>
+        <line x1="31" y1="362" x2="37" y2="362" stroke="#aaa" stroke-width="0.3"/>
+        <line x1="31" y1="369" x2="37" y2="369" stroke="#aaa" stroke-width="0.3"/>
+        <line x1="31" y1="376" x2="37" y2="376" stroke="#aaa" stroke-width="0.3"/>
+        <line x1="31" y1="383" x2="37" y2="383" stroke="#aaa" stroke-width="0.3"/>
+      </svg>
+    </div>
+    <div class="anatomy-terms">
+      <div class="anat-item">
+        <div class="anat-term">Grip</div>
+        <div class="anat-en">Empunhadura</div>
+        <div class="anat-def">Revestimento antiderrapante no topo do cabo. Material: borracha, couro, TPE. Deve ser trocado a cada 40 rounds.</div>
+      </div>
+      <div class="anat-item">
+        <div class="anat-term">Shaft</div>
+        <div class="anat-en">Cabo / Haste</div>
+        <div class="anat-def">Aço ou grafite. A flexibilidade (flex) determina a trajetória: Regular, Stiff, X-Stiff. Grafite = mais leveza, mais velocidade.</div>
+      </div>
+      <div class="anat-item">
+        <div class="anat-term">Hosel</div>
+        <div class="anat-en">Encaixe</div>
+        <div class="anat-def">Cone metálico onde o shaft encaixa na cabeça. Nos drivers modernos pode ser ajustável para regular loft e lie angle.</div>
+      </div>
+      <div class="anat-item">
+        <div class="anat-term">Head</div>
+        <div class="anat-en">Cabeça</div>
+        <div class="anat-def">A peça que impacta a bola. Material e geometria variam por tipo de taco. Forjado (pros) vs. fundido (amadores).</div>
+      </div>
+      <div class="anat-item">
+        <div class="anat-term">Face</div>
+        <div class="anat-en">Face de Impacto</div>
+        <div class="anat-def">Superfície de contacto com a bola. O sweet spot é o ponto ideal de impacto. Groove pattern afeta o backspin.</div>
+      </div>
+      <div class="anat-item">
+        <div class="anat-term">Sole</div>
+        <div class="anat-en">Base / Sola</div>
+        <div class="anat-def">Parte inferior da cabeça que contacta o solo. Bounce angle nos wedges determina o comportamento na areia.</div>
+      </div>
+      <div class="anat-item">
+        <div class="anat-term">Loft</div>
+        <div class="anat-en">Ângulo de loft</div>
+        <div class="anat-def">Ângulo da face em relação à vertical. Maior loft = bola mais alta, menos distância, mais paragem no green.</div>
+      </div>
+      <div class="anat-item">
+        <div class="anat-term">Lie Angle</div>
+        <div class="anat-en">Ângulo de lie</div>
+        <div class="anat-def">Ângulo entre o shaft e o solo. Se incorreto, a bola desvia lateralmente. Deve ser ajustado por fitter profissional.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOFT TABLE -->
+<div class="loft-section">
+  <div class="section-title">Tabela de Loft por Taco</div>
+  <table class="loft-table">
+    <thead>
+      <tr>
+        <th>Taco</th>
+        <th>Categoria</th>
+        <th>Loft</th>
+        <th>Visualização</th>
+        <th>Uso Principal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="taco" style="color:var(--driver-c)">Driver (1W)</td>
+        <td style="color:#888">Madeira</td>
+        <td>8° – 12°</td>
+        <td><div style="display:inline-block;width:12%;height:6px;border-radius:3px;background:var(--driver-c);vertical-align:middle"></div></td>
+        <td>Tee shot · máxima distância</td>
+      </tr>
+      <tr>
+        <td class="taco" style="color:var(--wood-c)">3-Wood</td>
+        <td style="color:#888">Madeira</td>
+        <td>13° – 15°</td>
+        <td><div style="display:inline-block;width:16%;height:6px;border-radius:3px;background:var(--wood-c);vertical-align:middle"></div></td>
+        <td>Fairway / par-5 segundos</td>
+      </tr>
+      <tr>
+        <td class="taco" style="color:var(--hybrid-c)">Híbrido</td>
+        <td style="color:#888">Híbrido</td>
+        <td>18° – 28°</td>
+        <td><div style="display:inline-block;width:28%;height:6px;border-radius:3px;background:var(--hybrid-c);vertical-align:middle"></div></td>
+        <td>Rough / substituição ferro 3-4</td>
+      </tr>
+      <tr>
+        <td class="taco" style="color:var(--iron-c)">Ferro 5</td>
+        <td style="color:#888">Ferro</td>
+        <td>24° – 27°</td>
+        <td><div style="display:inline-block;width:26%;height:6px;border-radius:3px;background:var(--iron-c);vertical-align:middle"></div></td>
+        <td>Approach longa distância</td>
+      </tr>
+      <tr>
+        <td class="taco" style="color:var(--iron-c)">Ferro 7</td>
+        <td style="color:#888">Ferro</td>
+        <td>31° – 34°</td>
+        <td><div style="display:inline-block;width:33%;height:6px;border-radius:3px;background:var(--iron-c);vertical-align:middle"></div></td>
+        <td>Approach média distância</td>
+      </tr>
+      <tr>
+        <td class="taco" style="color:var(--iron-c)">Ferro 9</td>
+        <td style="color:#888">Ferro</td>
+        <td>40° – 44°</td>
+        <td><div style="display:inline-block;width:43%;height:6px;border-radius:3px;background:var(--iron-c);vertical-align:middle"></div></td>
+        <td>Approach curta distância</td>
+      </tr>
+      <tr>
+        <td class="taco" style="color:var(--wedge-c)">PW</td>
+        <td style="color:#888">Wedge</td>
+        <td>44° – 48°</td>
+        <td><div style="display:inline-block;width:47%;height:6px;border-radius:3px;background:var(--wedge-c);vertical-align:middle"></div></td>
+        <td>Approach final · chip</td>
+      </tr>
+      <tr>
+        <td class="taco" style="color:var(--wedge-c)">GW / AW</td>
+        <td style="color:#888">Wedge</td>
+        <td>50° – 54°</td>
+        <td><div style="display:inline-block;width:53%;height:6px;border-radius:3px;background:var(--wedge-c);vertical-align:middle"></div></td>
+        <td>Gap entre PW e SW</td>
+      </tr>
+      <tr>
+        <td class="taco" style="color:var(--wedge-c)">SW</td>
+        <td style="color:#888">Wedge</td>
+        <td>54° – 58°</td>
+        <td><div style="display:inline-block;width:57%;height:6px;border-radius:3px;background:var(--wedge-c);vertical-align:middle"></div></td>
+        <td>Bunker · areia · rough alto</td>
+      </tr>
+      <tr>
+        <td class="taco" style="color:var(--wedge-c)">LW</td>
+        <td style="color:#888">Wedge</td>
+        <td>58° – 64°</td>
+        <td><div style="display:inline-block;width:64%;height:6px;border-radius:3px;background:var(--wedge-c);vertical-align:middle"></div></td>
+        <td>Lob · flop shot · obstáculos</td>
+      </tr>
+      <tr>
+        <td class="taco" style="color:var(--putter-c)">Putter</td>
+        <td style="color:#888">Putter</td>
+        <td>2° – 5°</td>
+        <td><div style="display:inline-block;width:4%;height:6px;border-radius:3px;background:var(--putter-c);vertical-align:middle"></div></td>
+        <td>Green · rolling</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- GLOSSARY STRIP -->
+<div class="gloss-strip">
+  <div class="gloss-item">
+    <div class="gl-term">Flex do Shaft</div>
+    <div class="gl-en">Flexibilidade</div>
+    <div class="gl-def">Grau de dobramento durante o swing. Ladies · Senior · Regular · Stiff · X-Stiff. Velocidade de swing determina o flex ideal.</div>
+  </div>
+  <div class="gloss-item">
+    <div class="gl-term">Sweet Spot</div>
+    <div class="gl-en">Ponto ideal</div>
+    <div class="gl-def">Centro geométrico da face. Impacto aqui = máxima transferência de energia. Cabeças cavitadas ampliam a margem de erro.</div>
+  </div>
+  <div class="gloss-item">
+    <div class="gl-term">Bounce</div>
+    <div class="gl-en">Ângulo de bounce</div>
+    <div class="gl-def">Ângulo entre a face do wedge e o solo. Alto bounce (12°+) = areia mole. Baixo bounce (4°–8°) = fairway compacto.</div>
+  </div>
+  <div class="gloss-item">
+    <div class="gl-term">Forjado vs. Fundido</div>
+    <div class="gl-en">Forged vs. Cast</div>
+    <div class="gl-def">Forjado (blade): aço prensado, mais feel, menos margem de erro. Fundido (cavity back): mais tolerante, ideal para amadores.</div>
+  </div>
+  <div class="gloss-item">
+    <div class="gl-term">Club Fitting</div>
+    <div class="gl-en">Ajuste personalizado</div>
+    <div class="gl-def">Processo de seleção de tacos adaptados à biometria e swing do jogador. Inclui loft, lie, shaft flex, grip size.</div>
+  </div>
+  <div class="gloss-item">
+    <div class="gl-term">Backspin</div>
+    <div class="gl-en">Efeito retrógrado</div>
+    <div class="gl-def">Rotação reversa da bola que a faz travar no green. Gerado pelos grooves da face. Quanto mais loft, mais backspin.</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>Tacos de Golfe · Terminologia de Referência</p>
+  <p>Eurorankings OÜ · 2026</p>
+</div>
+
+</div>
+</body>
+</html>
